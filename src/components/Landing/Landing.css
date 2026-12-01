@@ -80,6 +80,11 @@
   text-underline-offset: 0.22em;
 }
 
+.hero-nav a.is-active,
+.hero-filters button.is-active {
+  font-weight: 900;
+}
+
 .hero-about {
   margin: 14.5rem 0 0;
   max-width: 28ch;

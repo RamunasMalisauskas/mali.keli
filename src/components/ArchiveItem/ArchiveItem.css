@@ -1,0 +1,21 @@
+.work.is-listing {
+  padding: clamp(1.4rem, 3vw, 2.4rem) 0;
+}
+
+.work.is-listing .work-copy {
+  grid-column: 2;
+}
+
+.work-listing-detail {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+  line-height: 1.4;
+}
+
+@media (max-width: 800px) {
+  .work.is-listing .work-copy {
+    grid-column: 1;
+  }
+}

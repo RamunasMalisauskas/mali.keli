@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DISPLAY_OPTIONS, FILTERS } from "../../lib/display.js";
 import { assetSrc } from "../../lib/safe.js";
 import DescriptionPulse from "../DescriptionPulse/DescriptionPulse.jsx";
 import HeroName from "../HeroName/HeroName.jsx";
@@ -15,38 +16,26 @@ const setSlowPlay = (event) => {
   event.currentTarget.playbackRate = SLOW_RATE;
 };
 
-export const FILTERS = [
-  "installations",
-  "workshops",
-  "community",
-  "fashion",
-  "fabrics",
-];
-
-const FILTER_TERMS = {
-  installations: ["installation", "visual arts"],
-  education: ["workshop", "education", "co-creation"],
-  community: ["community", "education", "curatorial"],
-  fashion: ["fashion", "costume", "wearable", "runway", "accessor", "wearable"],
-  fabrics: ["fabric", "textile", "zero-waste", "linen"],
-};
-
-export function workMatchesFilter(work, filter) {
-  if (!filter) return true;
-  const hay = [
-    work.index,
-    work.category,
-    work.title,
-    work.technique,
-    work.description,
-    work.association,
-  ]
-    .join(" ")
-    .toLowerCase();
-  return (FILTER_TERMS[filter] ?? [filter]).some((term) => hay.includes(term));
+function FilterButton({ active, children, onClick }) {
+  return (
+    <button
+      type="button"
+      className={active ? "is-active" : ""}
+      aria-pressed={active}
+      onClick={onClick}
+    >
+      <WaveMark />
+      {children}
+    </button>
+  );
 }
 
-export default function Landing({ activeFilter = "", onFilterChange }) {
+export default function Landing({
+  display = "works",
+  onDisplayChange,
+  activeFilter = "",
+  onFilterChange,
+}) {
   const [heroSrc] = useState(
     () => HERO_VIDEOS[Math.floor(Math.random() * HERO_VIDEOS.length)],
   );
@@ -69,10 +58,20 @@ export default function Landing({ activeFilter = "", onFilterChange }) {
         <HeroName />
         <aside className="hero-aside">
           <nav className="hero-nav" aria-label="Page">
-            <a href="#works">
-              <WaveMark />
-              works
-            </a>
+            {DISPLAY_OPTIONS.map((option) => (
+              <a
+                key={option}
+                href={`#${option}`}
+                aria-current={display === option ? "true" : undefined}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onDisplayChange?.(option);
+                }}
+              >
+                <WaveMark />
+                {option}
+              </a>
+            ))}
             <a href="#contact">
               <WaveMark />
               contacts
@@ -103,31 +102,42 @@ export default function Landing({ activeFilter = "", onFilterChange }) {
             loop
             playsInline
             preload="auto"
-            // onPlay={setSlowPlay}
           />
         </div>
-        <p className="hero-mark hero-works-mark" id="works">
+        <p className="hero-mark hero-works-mark" id={display}>
           <span className="work-dot" aria-hidden="true" />
-          Works
+          {display}
         </p>
       </div>
-      <ul className="hero-filters">
-        {FILTERS.map((filter) => (
-          <li key={filter}>
-            <button
-              type="button"
-              className={activeFilter === filter ? "is-active" : ""}
-              aria-pressed={activeFilter === filter}
-              onClick={() =>
-                onFilterChange?.(activeFilter === filter ? "" : filter)
-              }
+
+      <ul className="hero-filters" aria-label="Section">
+        {DISPLAY_OPTIONS.map((option) => (
+          <li key={option}>
+            <FilterButton
+              active={display === option}
+              onClick={() => onDisplayChange?.(option)}
             >
-              <WaveMark />
-              {filter}
-            </button>
+              {option}
+            </FilterButton>
           </li>
         ))}
       </ul>
+      {display === "works" ? (
+        <ul className="hero-filters" aria-label="Work filters">
+          {FILTERS.map((filter) => (
+            <li key={filter}>
+              <FilterButton
+                active={activeFilter === filter}
+                onClick={() =>
+                  onFilterChange?.(activeFilter === filter ? "" : filter)
+                }
+              >
+                {filter}
+              </FilterButton>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </header>
   );
 }

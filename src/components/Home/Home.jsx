@@ -1,0 +1,25 @@
+import { useState } from "react";
+import { useDisplay } from "../../lib/display.js";
+import Footer from "../Footer/Footer.jsx";
+import Gallery from "../Gallery/Gallery.jsx";
+import Landing from "../Landing/Landing.jsx";
+import "../../App.css";
+
+export default function Home() {
+  const [display, showDisplay] = useDisplay();
+  const [filter, setFilter] = useState("");
+
+  return (
+    <div className="page">
+      <div className="spine" aria-hidden="true" />
+      <Landing
+        display={display}
+        onDisplayChange={showDisplay}
+        activeFilter={filter}
+        onFilterChange={setFilter}
+      />
+      <Gallery display={display} filter={filter} />
+      <Footer />
+    </div>
+  );
+}

@@ -1,5 +1,8 @@
+export { default as Home } from "./Home/Home.jsx";
 export { default as Landing } from "./Landing/Landing.jsx";
 export { default as DescriptionPulse } from "./DescriptionPulse/DescriptionPulse.jsx";
+export { default as Gallery } from "./Gallery/Gallery.jsx";
+export { default as ArchiveItem } from "./ArchiveItem/ArchiveItem.jsx";
 export { default as GalleryItem } from "./GalleryItem/GalleryItem.tsx";
 export { default as GalleryDialog } from "./GalleryDialog/GalleryDialog.jsx";
 export { default as WorkMedia } from "./WorkMedia/WorkMedia.jsx";
