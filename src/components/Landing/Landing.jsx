@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { DISPLAY_OPTIONS, FILTERS } from "../../lib/display.js";
 import { assetSrc } from "../../lib/safe.js";
 import DescriptionPulse from "../DescriptionPulse/DescriptionPulse.jsx";

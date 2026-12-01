@@ -1,0 +1,171 @@
+.page-cv {
+  --side: 36%;
+  --spine-x: calc(var(--side) / 2);
+}
+
+.page-cv .spine {
+  top: 3.2rem;
+}
+
+.page-cv .work.is-listing {
+  grid-template-columns: var(--side, 25%) minmax(0, 1fr);
+}
+
+.page-cv .work.is-listing .work-copy {
+  grid-column: 1;
+}
+
+.page-cv .work.is-listing .work-heading {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  text-align: left;
+  width: 55vw;
+  padding-left: 0.4rem;
+}
+
+.page-cv .work.is-listing .work-text {
+  grid-column: 3;
+  grid-row: 2;
+  justify-items: start;
+  justify-self: start;
+  text-align: left;
+  padding-left: 0.4rem;
+  padding-right: 0;
+  width: 55vw;
+}
+
+.page-cv .work.is-listing .work-copy-inner {
+  align-items: center;
+}
+
+.page-cv .work.is-listing .work-date {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
+  text-align: right;
+  padding-left: 0;
+  padding-right: 0.35rem;
+  white-space: pre-line;
+  line-height: 1.25;
+}
+
+.page-cv .work.is-listing .work-dot {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.cv-head {
+  display: grid;
+  grid-template-columns: var(--side, 25%) minmax(0, 1fr);
+  padding: 0;
+}
+
+.cv-nav {
+  grid-column: 1;
+  padding: 2.8rem 1.2rem 0;
+}
+
+.cv-nav a[aria-current="page"] {
+  font-weight: 900;
+}
+
+.cv-about {
+  padding-top: clamp(2rem, 6vw, 4.5rem);
+  margin-bottom: 2.4rem;
+}
+
+.cv-about .hero-fullname {
+  padding: 0;
+}
+
+.cv-about .hero-description {
+  display: block;
+  max-width: 55vw;
+  text-align: left;
+}
+
+.cv-section {
+  margin-top: clamp(4.5rem, 9vw, 8rem);
+}
+
+.cv-section:first-child {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.cv-job + .cv-job {
+  margin-top: clamp(3.2rem, 6vw, 5.5rem);
+}
+
+.page-cv .cv-job .work.is-listing {
+  padding: 0.85rem 0;
+}
+
+.page-cv .cv-job .work.is-listing:first-child {
+  padding: 0 0 0.35rem;
+}
+
+.page-cv .cv-section > .work.is-listing {
+  padding: 0.7rem 0;
+}
+
+.cv-mark {
+  position: relative;
+  left: var(--spine-x);
+  width: max-content;
+  flex-direction: row-reverse;
+  transform: translateX(calc(-100% + var(--dot-size) / 2));
+  margin: 0 0 clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.page-cv .contact-copy {
+  margin-left: calc(var(--side) / 2 + var(--dot-size));
+}
+
+.page-cv .contact-mark {
+  left: var(--spine-x);
+  right: auto;
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + var(--dot-size) / 2), -50%);
+}
+
+@media (max-width: 800px) {
+  .cv-head,
+  .page-cv .work.is-listing {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-nav,
+  .page-cv .work.is-listing .work-copy {
+    grid-column: 1;
+    padding: 1.5rem 1rem 0;
+  }
+
+  .page-cv .work.is-listing .work-heading,
+  .page-cv .work.is-listing .work-text {
+    width: calc(100% - 2rem);
+    grid-column: auto;
+  }
+
+  .page-cv .work.is-listing .work-date,
+  .page-cv .work.is-listing .work-dot {
+    grid-column: auto;
+  }
+
+  .cv-about .hero-description,
+  .page-cv .work-listing-body {
+    max-width: none;
+  }
+
+  .cv-mark {
+    left: auto;
+    flex-direction: row;
+    transform: none;
+    padding: 1rem 1rem 0;
+  }
+
+  .page-cv .contact-copy {
+    margin-left: 0;
+  }
+}

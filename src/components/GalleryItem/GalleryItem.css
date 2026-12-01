@@ -96,7 +96,7 @@
   width: 100%;
   max-width: none;
   font-family: "Raleway", serif;
-  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
   font-weight: 500;
   letter-spacing: 0.04em;
 }
