@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   assetSrc,
+  isYoutubeSrc,
   prefersReducedMotion,
   slugId,
   workAnchor,
@@ -37,8 +38,8 @@ export default function GalleryItem({ work }: GalleryItemProps) {
   const extras: Slide[] = hidden
     ? []
     : (work.extraImages ?? [])
-        .map((item) => ({ src: assetSrc(item.src), alt: item.alt }))
-        .filter((item) => item.src);
+        .map((item) => ({ src: item.src, alt: item.alt }))
+        .filter((item) => Boolean(assetSrc(item.src) || isYoutubeSrc(item.src)));
   const slides: Slide[] = [
     cover ? { src: cover, alt: work.alt } : null,
     ...extras,
@@ -127,12 +128,12 @@ export default function GalleryItem({ work }: GalleryItemProps) {
                   key={`${item.src}-${index}`}
                   className="work-gallery-item"
                   type="button"
-                  aria-label={`Zoom in ${item.alt || work.title}`}
+                  aria-label={`${isYoutubeSrc(item.src) ? "Play" : "Zoom in"} ${item.alt || work.title}`}
                   onClick={() => setZoom(cover ? index + 1 : index)}
                 >
                   <WorkMedia src={item.src} />
                   <span className="work-pill" aria-hidden="true">
-                    Zoom in
+                    {isYoutubeSrc(item.src) ? "Play" : "Zoom in"}
                   </span>
                 </button>
               ))}

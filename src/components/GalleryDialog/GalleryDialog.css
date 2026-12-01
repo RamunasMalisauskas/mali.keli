@@ -21,7 +21,7 @@
   row-gap: 0.8rem;
 }
 
-.gallery-dialog-frame :is(img, video) {
+.gallery-dialog-frame :is(img, video, iframe) {
   grid-column: 2;
   grid-row: 2;
   max-width: min(82vw, 64rem);
@@ -30,8 +30,15 @@
   height: auto;
   justify-self: center;
   object-fit: contain;
+  border: 0;
   border-radius: var(--media-radius);
   corner-shape: squircle;
+}
+
+.gallery-dialog-frame iframe {
+  width: min(82vw, 64rem);
+  aspect-ratio: 16 / 9;
+  height: auto;
 }
 
 .gallery-dialog .work-pill {
@@ -87,11 +94,15 @@
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
 
-  .gallery-dialog-frame :is(img, video) {
+  .gallery-dialog-frame :is(img, video, iframe) {
     grid-column: 1 / -1;
     grid-row: 2;
     max-width: 92vw;
     max-height: 68vh;
+  }
+
+  .gallery-dialog-frame iframe {
+    width: 92vw;
   }
 
   .gallery-dialog-prev,

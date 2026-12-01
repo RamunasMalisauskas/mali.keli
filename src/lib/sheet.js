@@ -1,5 +1,6 @@
 import { workFolderImages } from "../data/workImages.js";
 import { workFolderVideos } from "../data/workVideos.js";
+import { workYoutube } from "../data/workYoutube.js";
 
 export const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbzgxaBsRQMg4yYRAPc7gdwRjCgFYY8hYgumPVVxvoiKqNK8UrLmbrl8Dd3yJhOr0o0/exec";
@@ -81,7 +82,8 @@ function toExtra(work, src, alt) {
 function withFolderMedia(work) {
   const photos = mediaFor(work, workFolderImages);
   const videos = mediaFor(work, workFolderVideos);
-  if (!photos.length && !videos.length) return work;
+  const youtube = mediaFor(work, workYoutube);
+  if (!photos.length && !videos.length && !youtube.length) return work;
   const [cover, ...rest] = photos;
   return {
     ...work,
@@ -89,6 +91,9 @@ function withFolderMedia(work) {
     image: cover || work.image,
     alt: work.alt || work.title,
     extraImages: [
+      ...youtube.map((src, i) =>
+        toExtra(work, src, `${work.title} YouTube ${i + 1}`),
+      ),
       ...videos.map((src, i) =>
         toExtra(work, src, `${work.title} video ${i + 1}`),
       ),
