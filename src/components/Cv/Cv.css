@@ -15,18 +15,9 @@
   grid-column: 1;
 }
 
-.page-cv .work.is-listing .work-heading {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: start;
-  text-align: left;
-  width: 55vw;
-  padding-left: 0.4rem;
-}
-
 .page-cv .work.is-listing .work-text {
   grid-column: 3;
-  grid-row: 2;
+  grid-row: 1;
   justify-items: start;
   justify-self: start;
   text-align: left;
@@ -142,7 +133,6 @@
     padding: 1.5rem 1rem 0;
   }
 
-  .page-cv .work.is-listing .work-heading,
   .page-cv .work.is-listing .work-text {
     width: calc(100% - 2rem);
     grid-column: auto;

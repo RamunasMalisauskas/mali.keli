@@ -12,34 +12,19 @@
   align-items: center;
 }
 
-.work.is-listing .work-heading {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: end;
-  width: 300%;
-  text-align: right;
+.work-text-archive {
+  width: 50vw;
+  max-width: 82ch;
 }
 
-.work.is-listing .work-text {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.work.is-listing .work-dot {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.work.is-listing .work-date {
-  grid-column: 3;
-  grid-row: 1;
-  align-self: center;
+.work-heading {
+  margin-bottom: 0.25rem;
 }
 
 .work-listing-detail,
 .work-listing-body {
   margin: 0;
-  max-width: 42ch;
+  max-width: 56ch;
   color: var(--muted);
   font-size: clamp(0.92rem, 1.3vw, 1.05rem);
   line-height: 1.4;
@@ -57,17 +42,32 @@
   letter-spacing: -0.05em;
 }
 
+.listing-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  width: max-content;
+  margin-top: 0.15rem;
+  color: inherit;
+  font-size: 1.25rem;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+
+.listing-more:hover,
+.listing-more:focus-visible {
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
 @media (max-width: 800px) {
   .work.is-listing .work-copy {
     grid-column: 1;
   }
 
-  .work.is-listing .work-heading,
-  .work.is-listing .work-text,
-  .work.is-listing .work-date {
-    grid-column: 1;
-    width: auto;
-    justify-self: start;
-    text-align: left;
+  .work-text-archive {
+    width: calc(100% - 2rem);
+    max-width: none;
   }
 }

@@ -67,6 +67,7 @@ export default function Gallery({ display, filter }) {
             title={item.outlet}
             year={item.year}
             detail={item.description}
+            href={item.url}
           />
         ))}
       </main>
