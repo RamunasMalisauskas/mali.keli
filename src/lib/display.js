@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "./safe.js";
 
-export const DISPLAY_OPTIONS = ["works", "exibitions", "press"];
+export const DISPLAY_OPTIONS = ["works", "exhibitions", "press"];
 
 export const FILTERS = [
   "installations",

@@ -43,7 +43,7 @@ function useWorks() {
 export default function Gallery({ display, filter }) {
   const works = useWorks();
 
-  if (display === "exibitions") {
+  if (display === "exhibitions") {
     return (
       <main>
         {exhibitionItems.map((item, index) => (
