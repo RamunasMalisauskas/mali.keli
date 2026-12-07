@@ -28,6 +28,21 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.contact ::selection {
+  background: var(--bg);
+  color: var(--dark);
+}
+
+h1 ::selection {
+  background: var(--bg);
+  color: var(--dark);
+}
+
 img {
   max-width: 100%;
   display: block;
