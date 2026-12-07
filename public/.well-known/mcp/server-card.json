@@ -1,0 +1,31 @@
+{
+  "name": "malikeli",
+  "title": "MALI.KELI",
+  "version": "1.0.0",
+  "description": "Studio of Ieva Keliauskaitė-Mališauskė: textile artist, designer and educator in Vilnius. Zero-waste fashion, cyanotype, installations and community projects.",
+  "websiteUrl": "https://malikeli.com/",
+  "endpoint": "https://malikeli.com/.well-known/mcp/server-card.json",
+  "protocolVersion": "2025-03-26",
+  "capabilities": {
+    "resources": {
+      "listChanged": false
+    }
+  },
+  "resources": [
+    {
+      "name": "llms",
+      "uri": "https://malikeli.com/llms.txt",
+      "mimeType": "text/plain"
+    },
+    {
+      "name": "home-markdown",
+      "uri": "https://malikeli.com/index.md",
+      "mimeType": "text/markdown"
+    },
+    {
+      "name": "sitemap",
+      "uri": "https://malikeli.com/sitemap.xml",
+      "mimeType": "application/xml"
+    }
+  ]
+}

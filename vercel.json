@@ -1,0 +1,19 @@
+{
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"index\"; type=\"application/xml\", </.well-known/mcp/server-card.json>; rel=\"alternate\"; type=\"application/json\""
+        },
+        { "key": "Vary", "value": "Accept" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/cv", "destination": "/cv/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" }
+  ]
+}

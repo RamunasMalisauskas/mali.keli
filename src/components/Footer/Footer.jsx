@@ -17,7 +17,7 @@ export default function Footer() {
           {mail ? (
             <a href={mail}>
               <WaveMark />
-              email
+              {footer.email}
             </a>
           ) : (
             <span>

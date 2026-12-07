@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /upload
+
+Content-Signal: search=yes, ai-train=no
+
+Sitemap: https://malikeli.com/sitemap.xml

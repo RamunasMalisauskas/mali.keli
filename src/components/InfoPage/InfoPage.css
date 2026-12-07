@@ -1,0 +1,16 @@
+.info-page {
+  min-height: 40vh;
+}
+
+.info-body {
+  display: grid;
+  gap: 1rem;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.4vw, 1.15rem);
+  line-height: 1.45;
+}
+
+.info-body p {
+  margin: 0;
+}

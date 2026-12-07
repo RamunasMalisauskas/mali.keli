@@ -1,0 +1,17 @@
+[[headers]]
+  for = "/"
+  [headers.values]
+    Link = "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"index\"; type=\"application/xml\", </.well-known/mcp/server-card.json>; rel=\"alternate\"; type=\"application/json\""
+    Vary = "Accept"
+
+[[redirects]]
+  from = "/"
+  to = "/index.md"
+  status = 200
+  conditions = {Accept = "text/markdown"}
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

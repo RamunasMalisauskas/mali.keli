@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import { agentReady } from "./vite.agent.js";
 import { uploadApi } from "./vite.upload.js";
 
 const securityHeaders = {
@@ -21,6 +22,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      agentReady(),
       {
         name: "upload-api",
         configureServer(server) {

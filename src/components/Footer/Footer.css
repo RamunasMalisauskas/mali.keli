@@ -14,7 +14,7 @@
 }
 
 .contact::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   bottom: 50%;
@@ -33,7 +33,7 @@
 
 .contact-name {
   margin: 0;
-  font-family: "Raleway", sans-serif;
+  font-family: 'Raleway', sans-serif;
   font-size: 1.5rem;
   font-weight: 900;
   line-height: 1;
@@ -53,6 +53,7 @@
 .contact-links {
   display: flex;
   flex-wrap: wrap;
+  flex-direction: column;
   gap: 0.35rem 2.5rem;
   margin: 2.5rem 0 0;
   font-size: 1.25rem;
@@ -113,9 +114,10 @@
   }
 
   .contact-mark {
+    order: -1;
     position: static;
     transform: none;
-    margin: 4rem 0 2rem;
+    margin: 0 0 4rem;
   }
 
   .contact-links {

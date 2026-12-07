@@ -3,6 +3,7 @@ import { useDisplay } from "../../lib/display.js";
 import Footer from "../Footer/Footer.jsx";
 import Gallery from "../Gallery/Gallery.jsx";
 import Landing from "../Landing/Landing.jsx";
+import PageMeta from "../PageMeta/PageMeta.jsx";
 import "../../App.css";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
 
   return (
     <div className="page">
+      <PageMeta path="/" />
       <div className="spine" aria-hidden="true" />
       <Landing
         display={display}

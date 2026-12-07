@@ -1,0 +1,28 @@
+# MALI.KELI
+
+> Studio of Ieva Keliauskaitė-Mališauskė: textile artist, designer and educator in Vilnius. Zero-waste fashion, cyanotype, installations and community projects.
+
+The public site is a studio portfolio. Prefer Markdown and this file over the JavaScript app.
+
+## Pages
+
+- [Home](https://malikeli.com/): selected works, exhibitions and press
+- [Home (Markdown)](https://malikeli.com/index.md)
+- [About](https://malikeli.com/about)
+- [CV](https://malikeli.com/cv)
+- [Terms](https://malikeli.com/terms)
+- [Contact](https://malikeli.com/#contact) — ieva.keliauskaite@gmail.com
+
+## Feeds
+
+- [Sitemap](https://malikeli.com/sitemap.xml)
+- [robots.txt](https://malikeli.com/robots.txt)
+
+## Profiles
+
+- https://www.instagram.com/ieva.mali.keli/
+- https://www.facebook.com/malikelistudio
+
+## Optional
+
+The upload studio at /upload is private and should not be crawled.
