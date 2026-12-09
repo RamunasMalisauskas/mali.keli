@@ -92,10 +92,23 @@ export default function GalleryItem({ work }: GalleryItemProps) {
       <div className="work-copy">
         <div className="work-copy-inner">
           <div className="work-text">
-            <PretextLetters
-              as="h2"
-              text={`${work.number ? `${work.number} - ` : ""}${work.title}`}
-            />
+            <h2>
+              <button
+                className="work-title"
+                type="button"
+                aria-expanded={open}
+                aria-controls={extraId}
+                aria-label={
+                  open ? `Close ${work.title}` : `More info about ${work.title}`
+                }
+                onClick={() => setOpen((value) => !value)}
+              >
+                <PretextLetters
+                  as="span"
+                  text={`${work.number ? `${work.number} - ` : ""}${work.title}`}
+                />
+              </button>
+            </h2>
           </div>
           <span className="work-dot" aria-hidden="true" />
           <p className="work-date">{work.year}</p>

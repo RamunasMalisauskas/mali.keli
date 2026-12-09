@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
-import { exhibitions } from "../../data/exhibitions.js";
-import { press } from "../../data/press.js";
+import { exhibitions as fallbackExhibitions } from "../../data/exhibitions.js";
+import { press as fallbackPress } from "../../data/press.js";
 import { works as fallbackWorks } from "../../data/works.js";
 import { workMatchesFilter } from "../../lib/display.js";
-import { fetchWorks, normalizeWork, orderWorks } from "../../lib/sheet.js";
+import {
+  byYearDesc,
+  fetchSheet,
+  normalizeExhibition,
+  normalizePress,
+  normalizeWork,
+  orderWorks,
+} from "../../lib/sheet.js";
 import ArchiveItem from "../ArchiveItem/ArchiveItem.jsx";
 import GalleryItem from "../GalleryItem/GalleryItem.tsx";
-
-function byYearDesc(left, right) {
-  return Number(right.year) - Number(left.year);
-}
 
 function exhibitionDetail(item) {
   return [item.organisation, item.city, item.country, item.type]
@@ -17,19 +20,25 @@ function exhibitionDetail(item) {
     .join(" · ");
 }
 
-const exhibitionItems = [...exhibitions].sort(byYearDesc);
-const pressItems = [...press].sort(byYearDesc);
-
-function useWorks() {
+function useSheetLists() {
   const [works, setWorks] = useState(() =>
     orderWorks(fallbackWorks.map(normalizeWork)),
+  );
+  const [pressItems, setPressItems] = useState(() =>
+    fallbackPress.map(normalizePress).sort(byYearDesc),
+  );
+  const [exhibitionItems, setExhibitionItems] = useState(() =>
+    fallbackExhibitions.map(normalizeExhibition).sort(byYearDesc),
   );
 
   useEffect(() => {
     let ignore = false;
-    fetchWorks()
+    fetchSheet()
       .then((next) => {
-        if (!ignore && next.length) setWorks(next);
+        if (ignore) return;
+        if (next.works.length) setWorks(next.works);
+        if (next.press.length) setPressItems(next.press);
+        if (next.exhibitions.length) setExhibitionItems(next.exhibitions);
       })
       .catch(() => {});
     return () => {
@@ -37,11 +46,11 @@ function useWorks() {
     };
   }, []);
 
-  return works;
+  return { works, pressItems, exhibitionItems };
 }
 
 export default function Gallery({ display, filter }) {
-  const works = useWorks();
+  const { works, pressItems, exhibitionItems } = useSheetLists();
 
   if (display === "exhibitions") {
     return (

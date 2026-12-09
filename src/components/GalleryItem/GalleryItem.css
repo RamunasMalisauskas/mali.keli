@@ -102,6 +102,27 @@
   letter-spacing: 0.04em;
 }
 
+.work-title {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.work-title:hover,
+.work-title:focus-visible {
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
 .work .work-dot {
   justify-self: center;
 }
