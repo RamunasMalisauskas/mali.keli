@@ -1,6 +1,7 @@
 :root {
   --bg: #f5fafe;
   --ink: #1848a0;
+  --fresh: #eb3e4a;
   --muted: #1b3a73;
   --dark: #081f3e;
   --media-radius: clamp(1.15rem, 2.2vw, 2rem);

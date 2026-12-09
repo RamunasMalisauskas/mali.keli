@@ -123,6 +123,9 @@ export function normalizeWork(raw) {
     image,
     alt: asText(raw?.alt) || extraImages[0]?.alt || asText(raw?.title),
     hide: asFlag(raw?.hide),
+    fresh:
+      asFlag(raw?.fresh) ||
+      yearKey(raw?.year) === new Date().getFullYear(),
     extraImages,
   };
 }

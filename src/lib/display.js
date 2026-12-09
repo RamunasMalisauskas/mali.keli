@@ -9,6 +9,7 @@ export const FILTERS = [
   "community",
   "fashion",
   "print",
+  "fresh",
 ];
 
 const FILTER_TERMS = {
@@ -21,6 +22,7 @@ const FILTER_TERMS = {
 
 export function workMatchesFilter(work, filter) {
   if (!filter) return true;
+  if (filter === "fresh") return Boolean(work.fresh);
   const hay = [
     work.index,
     work.category,

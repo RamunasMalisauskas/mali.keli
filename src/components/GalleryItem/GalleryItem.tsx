@@ -67,13 +67,19 @@ export default function GalleryItem({ work }: GalleryItemProps) {
       id={anchor || undefined}
       className={`work${open ? " is-open" : ""}${hidden ? " is-hidden" : ""}`}
     >
-      <button
-        className="work-media"
-        type="button"
-        aria-expanded={open}
-        aria-controls={extraId}
-        onClick={() => setOpen((value) => !value)}
-      >
+      <div className="work-media-wrap">
+        {work.fresh ? (
+          <span className="work-fresh" aria-label="Fresh">
+            fresh
+          </span>
+        ) : null}
+        <button
+          className="work-media"
+          type="button"
+          aria-expanded={open}
+          aria-controls={extraId}
+          onClick={() => setOpen((value) => !value)}
+        >
         {cover ? (
           <img
             src={cover}
@@ -92,6 +98,7 @@ export default function GalleryItem({ work }: GalleryItemProps) {
           {open ? `Close ${work.title}` : `More info about ${work.title}`}
         </span>
       </button>
+      </div>
       <div className="work-copy">
         <div className="work-copy-inner">
           <div className="work-text">

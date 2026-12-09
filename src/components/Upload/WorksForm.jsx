@@ -21,6 +21,7 @@ function emptyWork() {
     category: "",
     url: "",
     hide: false,
+    fresh: false,
     extraImages: [],
   };
 }

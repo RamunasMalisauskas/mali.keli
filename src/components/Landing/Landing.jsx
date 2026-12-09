@@ -17,11 +17,13 @@ const setSlowPlay = (event) => {
   event.currentTarget.playbackRate = SLOW_RATE;
 };
 
-function FilterButton({ active, children, onClick }) {
+function FilterButton({ active, children, onClick, tone }) {
   return (
     <button
       type="button"
-      className={active ? "is-active" : ""}
+      className={[active ? "is-active" : "", tone ? `is-${tone}` : ""]
+        .filter(Boolean)
+        .join(" ")}
       aria-pressed={active}
       onClick={onClick}
     >
@@ -127,12 +129,13 @@ export default function Landing({
         <ul className="hero-filters" aria-label="Work filters">
           {FILTERS.map((filter) => (
             <li key={filter}>
-              <FilterButton
-                active={activeFilter === filter}
-                onClick={() =>
-                  onFilterChange?.(activeFilter === filter ? "" : filter)
-                }
-              >
+            <FilterButton
+              active={activeFilter === filter}
+              tone={filter === "fresh" ? "fresh" : undefined}
+              onClick={() =>
+                onFilterChange?.(activeFilter === filter ? "" : filter)
+              }
+            >
                 {filter}
               </FilterButton>
             </li>

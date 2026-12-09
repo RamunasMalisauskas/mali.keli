@@ -17,6 +17,7 @@ export type Work = {
   image: string;
   alt: string;
   hide: boolean;
+  fresh: boolean;
   url: string;
   extraImages: WorkImage[];
   number?: string;

@@ -3,7 +3,7 @@
  * then Deploy > Web app (Execute as: Me, Who has access: Anyone).
  *
  * Sheets:
- *   Works         — id, index, title, association, year, description, technique, location, category, hide, url
+ *   Works         — id, index, title, association, year, description, technique, location, category, hide, url, fresh
  *   ExtraImages   — id, src, alt  (id must match the work)
  *   Press         — year, outlet, description, url
  *   Exhibitions   — year, title, organisation, city, country, type
@@ -31,6 +31,7 @@ const WORK_HEADERS = [
   "category",
   "hide",
   "url",
+  "fresh",
 ];
 const IMAGE_HEADERS = ["id", "src", "alt"];
 const PRESS_HEADERS = ["year", "outlet", "description", "url"];

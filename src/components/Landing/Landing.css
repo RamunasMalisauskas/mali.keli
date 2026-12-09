@@ -190,6 +190,10 @@
   font-weight: 900;
 }
 
+.hero-filters button.is-fresh {
+  color: var(--fresh);
+}
+
 @media (max-width: 800px) {
   .hero-top,
   .hero-bottom {
