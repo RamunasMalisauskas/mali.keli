@@ -8,15 +8,15 @@ export const FILTERS = [
   "workshops",
   "community",
   "fashion",
-  "fabrics",
+  "print",
 ];
 
 const FILTER_TERMS = {
   installations: ["installation", "visual arts"],
-  education: ["workshop", "education", "co-creation"],
+  workshops: ["workshop", "education", "co-creation"],
   community: ["community", "education", "curatorial"],
   fashion: ["fashion", "costume", "wearable", "runway", "accessor"],
-  fabrics: ["fabric", "textile", "zero-waste", "linen"],
+  print: ["print", "cyanotype", "xerography", "sublimation"],
 };
 
 export function workMatchesFilter(work, filter) {

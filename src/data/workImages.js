@@ -84,8 +84,6 @@ export const workFolderImages = {
   ],
   "Mental Candy": [
     "/images/Mental Candy/11.jpg",
-    "/images/Mental Candy/DSC_1755.jpg",
-    "/images/Mental Candy/DSC_1764.jpg",
     "/images/Mental Candy/editorial-5.jpg",
     "/images/Mental Candy/editorial-12.jpg",
     "/images/Mental Candy/editorial-17.jpg",
@@ -103,6 +101,8 @@ export const workFolderImages = {
     "/images/Mental Candy/MKlookbook-97.jpg",
     "/images/Mental Candy/MKlookbook-101.jpg",
     "/images/Mental Candy/MKlookbook-110.jpg",
+    "/images/Mental Candy/DSC_1755.jpg",
+    "/images/Mental Candy/DSC_1764.jpg",
   ],
   "Nemuno veidas": [
     "/images/Nemuno veidas/file.jpg",

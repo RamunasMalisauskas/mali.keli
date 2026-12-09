@@ -3,16 +3,12 @@
  * then Deploy > Web app (Execute as: Me, Who has access: Anyone).
  *
  * Sheets:
- *   Works        — id, index, title, association, year, description, technique, location, category, hide, url
- *   ExtraImages  — id, src, alt  (id must match the work)
+ *   Works         — id, index, title, association, year, description, technique, location, category, hide, url
+ *   ExtraImages   — id, src, alt  (id must match the work)
+ *   Press         — year, outlet, description, url
+ *   Exhibitions   — year, title, organisation, city, country, type
  *
- * GET → {
- *   works: [{
- *     id, index, title, association, year, description,
- *     technique, location, category, hide, url,
- *     extraImages: [{ id, src, alt }]
- *   }]
- * }
+ * GET → { works, press, exhibitions }
  * POST text/plain JSON:
  *   { action: "replace", works: [...] }
  *   { action: "upsert", work: {...} }
@@ -21,6 +17,8 @@
 
 const WORKS_SHEET = "Works";
 const IMAGES_SHEET = "ExtraImages";
+const PRESS_SHEET = "Press";
+const EXHIBITIONS_SHEET = "Exhibitions";
 const WORK_HEADERS = [
   "id",
   "index",
@@ -35,9 +33,22 @@ const WORK_HEADERS = [
   "url",
 ];
 const IMAGE_HEADERS = ["id", "src", "alt"];
+const PRESS_HEADERS = ["year", "outlet", "description", "url"];
+const EXHIBITION_HEADERS = [
+  "year",
+  "title",
+  "organisation",
+  "city",
+  "country",
+  "type",
+];
 
 function doGet() {
-  return json({ works: readWorks() });
+  return json({
+    works: safeRead(readWorks),
+    press: safeRead(readPress),
+    exhibitions: safeRead(readExhibitions),
+  });
 }
 
 function doPost(event) {
@@ -69,11 +80,23 @@ function json(payload) {
   );
 }
 
-function sheet(name, headers) {
+function findSheet(name) {
   const book = SpreadsheetApp.getActive();
-  let tab = book.getSheetByName(name);
+  const exact = book.getSheetByName(name);
+  if (exact) return exact;
+  const lower = name.toLowerCase();
+  return (
+    book.getSheets().find(function (tab) {
+      return tab.getName().toLowerCase() === lower;
+    }) || null
+  );
+}
+
+function sheet(name, headers, createIfMissing) {
+  let tab = findSheet(name);
   if (!tab) {
-    tab = book.insertSheet(name);
+    if (!createIfMissing) return null;
+    tab = SpreadsheetApp.getActive().insertSheet(name);
   }
   if (tab.getLastRow() === 0) {
     tab.getRange(1, 1, 1, headers.length).setValues([headers]);
@@ -81,44 +104,94 @@ function sheet(name, headers) {
   return tab;
 }
 
+function cellText(value) {
+  if (value instanceof Date) return String(value.getFullYear());
+  if (value == null) return "";
+  return String(value).trim();
+}
+
 function rowsToObjects(tab, headers) {
-  const last = tab.getLastRow();
-  if (last < 2) return [];
-  const values = tab.getRange(2, 1, last - 1, headers.length).getValues();
+  if (!tab) return [];
+  const lastRow = tab.getLastRow();
+  const lastCol = tab.getLastColumn();
+  if (lastRow < 2 || lastCol < 1) return [];
+  const headerRow = tab
+    .getRange(1, 1, 1, lastCol)
+    .getValues()[0]
+    .map(function (cell) {
+      return cellText(cell).toLowerCase();
+    });
+  const columns = headers.map(function (key) {
+    return headerRow.indexOf(key.toLowerCase());
+  });
+  const values = tab.getRange(2, 1, lastRow - 1, lastCol).getValues();
   return values
-    .filter((row) => String(row[0]).trim())
-    .map((row) => {
+    .filter(function (row) {
+      return row.some(function (cell) {
+        return cellText(cell);
+      });
+    })
+    .map(function (row) {
       const item = {};
-      headers.forEach((key, index) => {
-        item[key] = row[index];
+      headers.forEach(function (key, index) {
+        const column = columns[index];
+        item[key] = column >= 0 ? cellText(row[column]) : "";
       });
       return item;
     });
 }
 
-function readWorks() {
-  const images = rowsToObjects(
-    sheet(IMAGES_SHEET, IMAGE_HEADERS),
-    IMAGE_HEADERS,
-  );
-  return rowsToObjects(sheet(WORKS_SHEET, WORK_HEADERS), WORK_HEADERS).map(
-    (work) => ({
-      ...work,
-      year: String(work.year),
-      extraImages: images
-        .filter((image) => String(image.id) === String(work.id))
-        .map((image) => ({
-          id: String(image.id),
-          src: String(image.src),
-          alt: String(image.alt),
-        })),
-    }),
+function safeRead(reader) {
+  try {
+    return reader();
+  } catch (error) {
+    return [];
+  }
+}
+
+function readPress() {
+  return rowsToObjects(
+    sheet(PRESS_SHEET, PRESS_HEADERS, true),
+    PRESS_HEADERS,
   );
 }
 
+function readExhibitions() {
+  return rowsToObjects(
+    sheet(EXHIBITIONS_SHEET, EXHIBITION_HEADERS, true),
+    EXHIBITION_HEADERS,
+  );
+}
+
+function readWorks() {
+  const images = rowsToObjects(
+    sheet(IMAGES_SHEET, IMAGE_HEADERS, false),
+    IMAGE_HEADERS,
+  );
+  return rowsToObjects(
+    sheet(WORKS_SHEET, WORK_HEADERS, false),
+    WORK_HEADERS,
+  ).map(function (work) {
+    return {
+      ...work,
+      extraImages: images
+        .filter(function (image) {
+          return image.id && image.id === work.id;
+        })
+        .map(function (image) {
+          return {
+            id: image.id,
+            src: image.src,
+            alt: image.alt,
+          };
+        }),
+    };
+  });
+}
+
 function writeWorks(works) {
-  const worksTab = sheet(WORKS_SHEET, WORK_HEADERS);
-  const imagesTab = sheet(IMAGES_SHEET, IMAGE_HEADERS);
+  const worksTab = sheet(WORKS_SHEET, WORK_HEADERS, true);
+  const imagesTab = sheet(IMAGES_SHEET, IMAGE_HEADERS, true);
   const workRows = works.map((work) =>
     WORK_HEADERS.map((key) => (work[key] == null ? "" : work[key])),
   );

@@ -3,7 +3,7 @@ import { workFolderVideos } from "../data/workVideos.js";
 import { workYoutube } from "../data/workYoutube.js";
 
 export const SHEET_URL =
-  "https://script.google.com/macros/s/AKfycbzgxaBsRQMg4yYRAPc7gdwRjCgFYY8hYgumPVVxvoiKqNK8UrLmbrl8Dd3yJhOr0o0/exec";
+"https://script.google.com/macros/s/AKfycbxeqJGJrtpaQhEsYqwcIAuCMvycySfqrwbOZ6ZCTXRT7Bg_H3sWG-sfcCkXiYVanxbA/exec";
 
 const FIELDS = [
   "index",
@@ -165,10 +165,49 @@ async function postSheet(payload) {
   return readJson(response);
 }
 
-export async function fetchWorks() {
+export function normalizePress(raw) {
+  return {
+    year: asText(raw?.year).replace(/\.0$/, ""),
+    outlet: asText(raw?.outlet).trim(),
+    description: asText(raw?.description).trim(),
+    url: asText(raw?.url).trim(),
+  };
+}
+
+export function normalizeExhibition(raw) {
+  return {
+    year: asText(raw?.year).replace(/\.0$/, ""),
+    title: asText(raw?.title).trim(),
+    organisation: asText(raw?.organisation).trim(),
+    city: asText(raw?.city).trim(),
+    country: asText(raw?.country).trim(),
+    type: asText(raw?.type).trim(),
+  };
+}
+
+export function byYearDesc(left, right) {
+  return yearKey(right.year) - yearKey(left.year);
+}
+
+export async function fetchSheet() {
   const response = await fetch(SHEET_URL, { method: "GET" });
   const body = await readJson(response);
-  return orderWorks((body.works ?? []).map(normalizeWork));
+  const works = orderWorks((body.works ?? []).map(normalizeWork));
+  return {
+    works,
+    press: (body.press ?? [])
+      .map(normalizePress)
+      .filter((item) => item.outlet)
+      .sort(byYearDesc),
+    exhibitions: (body.exhibitions ?? [])
+      .map(normalizeExhibition)
+      .filter((item) => item.title)
+      .sort(byYearDesc),
+  };
+}
+
+export async function fetchWorks() {
+  return (await fetchSheet()).works;
 }
 
 export async function saveWorksToSheet(works) {
