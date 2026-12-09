@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { prefersReducedMotion } from "../../lib/safe.js";
 import "./DescriptionPulse.css";
 
-const BOLD_MS = 2400;
-const DELAY_MS = 1200;
+const BOLD_MS = 1200;
+const DELAY_MS = 800;
 const HIGHLIGHTS = [
   "textile",
   "mental health",
@@ -75,22 +75,15 @@ export default function DescriptionPulse({ text = HERO_DESCRIPTION }) {
         );
         if (!phrase) return part;
         const on = active === phrase;
+        const letters = [...part];
+        const lit = on ? letters.slice(0, shown).join("") : "";
+        const rest = letters.slice(on ? shown : 0).join("");
         return (
           <span key={`${phrase}-${index}`}>
             <span className="sr-only">{part}</span>
             <span aria-hidden="true">
-              {[...part].map((letter, letterIndex) => (
-                <span
-                  key={letterIndex}
-                  className={
-                    on && letterIndex < shown
-                      ? "hero-hl-letter is-on"
-                      : "hero-hl-letter"
-                  }
-                >
-                  {letter}
-                </span>
-              ))}
+              {lit ? <span className="hero-hl-on">{lit}</span> : null}
+              {rest}
             </span>
           </span>
         );
