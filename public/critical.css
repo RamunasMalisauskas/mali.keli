@@ -1,0 +1,11 @@
+html,
+body {
+  margin: 0;
+  background: #f5fafe;
+  color: #1848a0;
+  font-family: Raleway, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.agent-doc {
+  display: none;
+}

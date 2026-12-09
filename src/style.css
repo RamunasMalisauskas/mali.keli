@@ -66,6 +66,7 @@ button {
 }
 
 .agent-doc {
+  display: none;
   max-width: 42rem;
   margin: 0 auto;
   padding: 2rem 1.5rem 3rem;
@@ -82,10 +83,6 @@ button {
 
 .agent-doc a {
   text-decoration: underline;
-}
-
-html.js .agent-doc {
-  display: none;
 }
 
 .sr-only {
