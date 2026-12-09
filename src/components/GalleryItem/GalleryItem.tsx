@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   assetSrc,
   isYoutubeSrc,
@@ -31,6 +31,7 @@ const FACTS = [
 export default function GalleryItem({ work }: GalleryItemProps) {
   const [open, setOpen] = useState(false);
   const [zoom, setZoom] = useState(-1);
+  const titleRef = useRef<HTMLButtonElement>(null);
   const extraId = `work-extra-${slugId(work.id)}`;
   const anchor = workAnchor(work.url, work.id);
   const hidden = Boolean(work.hide);
@@ -47,9 +48,11 @@ export default function GalleryItem({ work }: GalleryItemProps) {
   const facts = FACTS.filter(([, key]) => work[key].trim());
 
   useEffect(() => {
-    if (!open) return;
-    window.scrollBy({
-      top: 40,
+    if (!open || !titleRef.current) return;
+    const top =
+      window.scrollY + titleRef.current.getBoundingClientRect().top - 40;
+    window.scrollTo({
+      top: Math.max(0, top),
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   }, [open]);
@@ -94,6 +97,7 @@ export default function GalleryItem({ work }: GalleryItemProps) {
           <div className="work-text">
             <h2>
               <button
+                ref={titleRef}
                 className="work-title"
                 type="button"
                 aria-expanded={open}
