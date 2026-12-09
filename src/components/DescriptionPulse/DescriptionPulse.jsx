@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { prefersReducedMotion } from "../../lib/safe.js";
 import "./DescriptionPulse.css";
 
-const BOLD_MS = 600;
-const DELAY_MS = 300;
+const BOLD_MS = 2400;
+const DELAY_MS = 1200;
 const HIGHLIGHTS = [
   "textile",
   "mental health",

@@ -195,27 +195,52 @@
 }
 
 @media (max-width: 800px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
   .hero-top,
-  .hero-bottom {
-    grid-template-columns: 1fr;
+  .hero-aside {
+    display: contents;
+  }
+
+  .hero-media {
+    order: 1;
   }
 
   .hero-name {
+    order: 2;
     height: auto;
     min-height: 625px;
   }
 
-  .hero-aside {
-    padding: 1.5rem 1rem 0;
+  .hero-copy-row {
+    order: 3;
+    grid-template-columns: 1fr;
+    padding: 1.2rem 0 0;
   }
 
   .hero-about {
-    margin-top: 1.6rem;
+    order: 4;
+    margin-top: 1.2rem;
     max-width: none;
+    padding: 0 1rem;
   }
 
-  .hero-copy-row {
+  .hero-nav {
+    order: 5;
+    padding: 1.5rem 1rem 0;
+  }
+
+  .hero-bottom {
+    order: 6;
     grid-template-columns: 1fr;
+  }
+
+  .hero-filters {
+    order: 7;
+    padding: 0 1rem;
   }
 
   .hero-mark-about,
@@ -232,9 +257,5 @@
     transform: none;
     justify-self: start;
     padding: 4rem 1rem 0;
-  }
-
-  .hero-filters {
-    padding: 0 1rem;
   }
 }

@@ -9,11 +9,12 @@
 }
 
 .hero-hl-letter {
-  font-weight: 400;
+  color: inherit;
 }
 
 .hero-hl-letter.is-on {
-  font-weight: 900;
+  color: var(--fresh);
+  font-weight: 500;
 }
 
 @media (max-width: 800px) {
