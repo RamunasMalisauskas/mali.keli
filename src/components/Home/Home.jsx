@@ -7,7 +7,7 @@ import PageMeta from "../PageMeta/PageMeta.jsx";
 import "../../App.css";
 
 export default function Home() {
-  const [display, showDisplay] = useDisplay();
+  const { display, workHash, showDisplay, openWork, closeWork } = useDisplay();
   const [filter, setFilter] = useState("");
 
   return (
@@ -20,7 +20,13 @@ export default function Home() {
         activeFilter={filter}
         onFilterChange={setFilter}
       />
-      <Gallery display={display} filter={filter} />
+      <Gallery
+        display={display}
+        filter={filter}
+        workHash={workHash}
+        onOpenWork={openWork}
+        onCloseWork={closeWork}
+      />
       <Footer />
     </div>
   );

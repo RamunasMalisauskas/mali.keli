@@ -3,6 +3,7 @@ import { exhibitions as fallbackExhibitions } from "../../data/exhibitions.js";
 import { press as fallbackPress } from "../../data/press.js";
 import { works as fallbackWorks } from "../../data/works.js";
 import { workMatchesFilter } from "../../lib/display.js";
+import { workAnchor } from "../../lib/safe.js";
 import {
   byYearDesc,
   fetchSheet,
@@ -13,6 +14,7 @@ import {
 } from "../../lib/sheet.js";
 import ArchiveItem from "../ArchiveItem/ArchiveItem.jsx";
 import GalleryItem from "../GalleryItem/GalleryItem.tsx";
+import "./Gallery.css";
 
 function exhibitionDetail(item) {
   return [item.organisation, item.city, item.country, item.type]
@@ -30,6 +32,7 @@ function useSheetLists() {
   const [exhibitionItems, setExhibitionItems] = useState(() =>
     fallbackExhibitions.map(normalizeExhibition).sort(byYearDesc),
   );
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -40,17 +43,26 @@ function useSheetLists() {
         if (next.press.length) setPressItems(next.press);
         if (next.exhibitions.length) setExhibitionItems(next.exhibitions);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (!ignore) setReady(true);
+      });
     return () => {
       ignore = true;
     };
   }, []);
 
-  return { works, pressItems, exhibitionItems };
+  return { works, pressItems, exhibitionItems, ready };
 }
 
-export default function Gallery({ display, filter }) {
-  const { works, pressItems, exhibitionItems } = useSheetLists();
+export default function Gallery({
+  display,
+  filter,
+  workHash = "",
+  onOpenWork,
+  onCloseWork,
+}) {
+  const { works, pressItems, exhibitionItems, ready } = useSheetLists();
 
   if (display === "exhibitions") {
     return (
@@ -83,13 +95,31 @@ export default function Gallery({ display, filter }) {
     );
   }
 
+  if (!ready) {
+    return (
+      <main>
+        <h2 className="works-status">working...</h2>
+      </main>
+    );
+  }
+
   return (
     <main>
       {works
         .filter((work) => workMatchesFilter(work, filter))
-        .map((work) => (
-          <GalleryItem key={work.id} work={work} />
-        ))}
+        .map((work) => {
+          const anchor = workAnchor(work.url, work.id);
+          return (
+            <GalleryItem
+              key={work.id}
+              work={work}
+              open={Boolean(anchor) && workHash === anchor}
+              onToggle={() =>
+                workHash === anchor ? onCloseWork?.() : onOpenWork?.(anchor)
+              }
+            />
+          );
+        })}
     </main>
   );
 }

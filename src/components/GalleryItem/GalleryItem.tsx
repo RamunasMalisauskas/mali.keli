@@ -14,6 +14,8 @@ import "./GalleryItem.css";
 
 type GalleryItemProps = {
   work: Work;
+  open?: boolean;
+  onToggle?: () => void;
 };
 
 type Slide = {
@@ -28,8 +30,11 @@ const FACTS = [
   ["Year", "year"],
 ] as const;
 
-export default function GalleryItem({ work }: GalleryItemProps) {
-  const [open, setOpen] = useState(false);
+export default function GalleryItem({
+  work,
+  open = false,
+  onToggle,
+}: GalleryItemProps) {
   const [zoom, setZoom] = useState(-1);
   const titleRef = useRef<HTMLButtonElement>(null);
   const extraId = `work-extra-${slugId(work.id)}`;
@@ -57,10 +62,6 @@ export default function GalleryItem({ work }: GalleryItemProps) {
     });
   }, [open]);
 
-  useEffect(() => {
-    if (!anchor || window.location.hash !== `#${anchor}`) return;
-    document.getElementById(anchor)?.scrollIntoView();
-  }, [anchor]);
 
   return (
     <article
@@ -78,7 +79,7 @@ export default function GalleryItem({ work }: GalleryItemProps) {
           type="button"
           aria-expanded={open}
           aria-controls={extraId}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => onToggle?.()}
         >
         {cover ? (
           <img
@@ -112,7 +113,7 @@ export default function GalleryItem({ work }: GalleryItemProps) {
                 aria-label={
                   open ? `Close ${work.title}` : `More info about ${work.title}`
                 }
-                onClick={() => setOpen((value) => !value)}
+                onClick={() => onToggle?.()}
               >
                 <PretextLetters
                   as="span"

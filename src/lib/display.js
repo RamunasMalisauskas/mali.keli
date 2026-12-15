@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { prefersReducedMotion } from "./safe.js";
+import { prefersReducedMotion, slugId } from "./safe.js";
 
 export const DISPLAY_OPTIONS = ["works", "exhibitions", "press"];
 
@@ -36,9 +36,19 @@ export function workMatchesFilter(work, filter) {
   return (FILTER_TERMS[filter] ?? [filter]).some((term) => hay.includes(term));
 }
 
+function hashValue() {
+  return decodeURIComponent(window.location.hash.slice(1));
+}
+
 function displayFromHash() {
-  const hash = window.location.hash.slice(1);
+  const hash = hashValue();
   return DISPLAY_OPTIONS.includes(hash) ? hash : "works";
+}
+
+export function workFromHash() {
+  const hash = slugId(hashValue());
+  if (!hash || DISPLAY_OPTIONS.includes(hash)) return "";
+  return hash;
 }
 
 function scrollTo(id) {
@@ -49,13 +59,19 @@ function scrollTo(id) {
 
 export function useDisplay() {
   const [display, setDisplay] = useState(displayFromHash);
-  const shouldScroll = useRef(window.location.hash.slice(1) !== "");
+  const [workHash, setWorkHash] = useState(workFromHash);
+  const shouldScroll = useRef(DISPLAY_OPTIONS.includes(hashValue()));
+
+  const syncFromLocation = (scrollSection = true) => {
+    const nextWork = workFromHash();
+    const nextDisplay = displayFromHash();
+    shouldScroll.current = scrollSection && !nextWork;
+    setWorkHash(nextWork);
+    setDisplay(nextDisplay);
+  };
 
   useEffect(() => {
-    const sync = () => {
-      shouldScroll.current = true;
-      setDisplay(displayFromHash());
-    };
+    const sync = () => syncFromLocation(true);
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);
     return () => {
@@ -70,17 +86,37 @@ export function useDisplay() {
     scrollTo(display);
   }, [display]);
 
+  const writeHash = (hash) => {
+    const next = `#${hash}`;
+    if (window.location.hash === next) return;
+    window.history.pushState(null, "", next);
+  };
+
   const showDisplay = (next) => {
-    if (next === display) {
+    if (next === display && !workHash) {
       scrollTo(next);
       return;
     }
     shouldScroll.current = true;
+    setWorkHash("");
     setDisplay(next);
-    if (window.location.hash !== `#${next}`) {
-      window.history.pushState(null, "", `#${next}`);
-    }
+    writeHash(next);
   };
 
-  return [display, showDisplay];
+  const openWork = (anchor) => {
+    if (!anchor) return;
+    shouldScroll.current = false;
+    setDisplay("works");
+    setWorkHash(anchor);
+    writeHash(anchor);
+  };
+
+  const closeWork = () => {
+    if (!workHash) return;
+    shouldScroll.current = false;
+    setWorkHash("");
+    writeHash("works");
+  };
+
+  return { display, workHash, showDisplay, openWork, closeWork };
 }
