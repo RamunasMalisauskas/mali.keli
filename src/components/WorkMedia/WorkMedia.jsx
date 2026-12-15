@@ -28,7 +28,7 @@ export default function WorkMedia({ src, alt = "", zoomed = false }) {
         playsInline
         autoPlay
         controls={zoomed}
-        preload={zoomed ? "auto" : "metadata"}
+        preload={zoomed ? "auto" : "none"}
       />
     );
   }

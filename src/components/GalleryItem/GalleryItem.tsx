@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   assetSrc,
   isYoutubeSrc,
@@ -37,6 +37,7 @@ export default function GalleryItem({
 }: GalleryItemProps) {
   const [zoom, setZoom] = useState(-1);
   const titleRef = useRef<HTMLButtonElement>(null);
+  const jumpOnOpen = useRef(open);
   const extraId = `work-extra-${slugId(work.id)}`;
   const anchor = workAnchor(work.url, work.id);
   const hidden = Boolean(work.hide);
@@ -52,13 +53,15 @@ export default function GalleryItem({
   ].filter((item): item is Slide => Boolean(item));
   const facts = FACTS.filter(([, key]) => work[key].trim());
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open || !titleRef.current) return;
     const top =
       window.scrollY + titleRef.current.getBoundingClientRect().top - 40;
+    const instant = jumpOnOpen.current || prefersReducedMotion();
+    jumpOnOpen.current = false;
     window.scrollTo({
       top: Math.max(0, top),
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      behavior: instant ? "auto" : "smooth",
     });
   }, [open]);
 
@@ -132,39 +135,41 @@ export default function GalleryItem({
         aria-hidden={!open}
         inert={!open}
       >
-        <div className="work-extra-inner">
-          {facts.length ? (
-            <dl className="work-meta">
-              {facts.map(([label, key]) => (
-                <div key={key}>
-                  <dt>{label}</dt>
-                  <dd>{work[key]}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-          {work.description ? (
-            <p className="work-description">{work.description}</p>
-          ) : null}
-          {hidden || extras.length === 0 ? null : (
-            <div className="work-gallery">
-              {extras.map((item, index) => (
-                <button
-                  key={`${item.src}-${index}`}
-                  className="work-gallery-item"
-                  type="button"
-                  aria-label={`${isYoutubeSrc(item.src) ? "Play" : "Zoom in"} ${item.alt || work.title}`}
-                  onClick={() => setZoom(cover ? index + 1 : index)}
-                >
-                  <WorkMedia src={item.src} />
-                  <span className="work-pill" aria-hidden="true">
-                    {isYoutubeSrc(item.src) ? "Play" : "Zoom in"}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        {open ? (
+          <div className="work-extra-inner">
+            {facts.length ? (
+              <dl className="work-meta">
+                {facts.map(([label, key]) => (
+                  <div key={key}>
+                    <dt>{label}</dt>
+                    <dd>{work[key]}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            {work.description ? (
+              <p className="work-description">{work.description}</p>
+            ) : null}
+            {hidden || extras.length === 0 ? null : (
+              <div className="work-gallery">
+                {extras.map((item, index) => (
+                  <button
+                    key={`${item.src}-${index}`}
+                    className="work-gallery-item"
+                    type="button"
+                    aria-label={`${isYoutubeSrc(item.src) ? "Play" : "Zoom in"} ${item.alt || work.title}`}
+                    onClick={() => setZoom(cover ? index + 1 : index)}
+                  >
+                    <WorkMedia src={item.src} />
+                    <span className="work-pill" aria-hidden="true">
+                      {isYoutubeSrc(item.src) ? "Play" : "Zoom in"}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : null}
       </div>
       {zoom >= 0 ? (
         <GalleryDialog

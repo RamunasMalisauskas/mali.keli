@@ -95,7 +95,11 @@ export default function Gallery({
     );
   }
 
-  if (!ready) {
+  const hashedWork = workHash
+    ? works.find((work) => workAnchor(work.url, work.id) === workHash)
+    : null;
+
+  if (workHash && !hashedWork && !ready) {
     return (
       <main>
         <h2 className="works-status">working...</h2>
@@ -106,12 +110,16 @@ export default function Gallery({
   return (
     <main>
       {works
-        .filter((work) => workMatchesFilter(work, filter))
+        .filter(
+          (work) =>
+            workMatchesFilter(work, filter) ||
+            workAnchor(work.url, work.id) === workHash,
+        )
         .map((work) => {
           const anchor = workAnchor(work.url, work.id);
           return (
             <GalleryItem
-              key={work.id}
+              key={anchor || work.id}
               work={work}
               open={Boolean(anchor) && workHash === anchor}
               onToggle={() =>
