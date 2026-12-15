@@ -8,7 +8,6 @@ export const FILTERS = [
   "workshops",
   "community",
   "fashion",
-  "print",
   "fresh",
 ];
 
@@ -17,7 +16,6 @@ const FILTER_TERMS = {
   workshops: ["workshop", "education", "co-creation"],
   community: ["community", "education", "curatorial"],
   fashion: ["fashion", "costume", "wearable", "runway", "accessor"],
-  print: ["print", "cyanotype", "xerography", "sublimation"],
 };
 
 export function workMatchesFilter(work, filter) {
