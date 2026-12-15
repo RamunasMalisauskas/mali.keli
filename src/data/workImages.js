@@ -75,6 +75,11 @@ export const workFolderImages = {
     "/images/Istrauktinis/IMG_8887.jpg",
     "/images/Istrauktinis/IMG_8888.jpg",
     "/images/Istrauktinis/IMG_8889.jpg",
+    "/images/Istrauktinis/att.9QhlSyo3fByDnNn0W0dXh6sER71msL5kuimsIYRBNw0.jpg",
+    "/images/Istrauktinis/att.HDB_uA_fUe1ub7VsVi2j-YQrhpVHXtmiGoJ6wwupXEs.jpg",
+    "/images/Istrauktinis/att._CJz0jW0mppqqOpMsZM1fVsklOfizOWJ_Mtrkau82d4.jpg",
+    "/images/Istrauktinis/att.iMrLi5goe4bbHeuA81m4bXaw0_pI12qLV_AuKMZFflA.jpg",
+    "/images/Istrauktinis/att.pHlttUksrxt8mq2H9Oh68tGGm7hG2YOrTtFptdVJdJM.jpg",
   ],
   "Lithuanian Seaside": [
     "/images/Lithuanian Seaside/img-AQEEoogD3vs97zPR.webp",
