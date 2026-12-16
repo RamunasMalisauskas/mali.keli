@@ -10,20 +10,21 @@
     "compress-images": "node scripts/compress-images.js"
   },
   "devDependencies": {
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^4.7.0",
-    "sharp": "^0.35.5",
+    "@vitejs/plugin-react": "^5.2.0",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
-    "vite": "^7.3.7"
+    "vite": "^7.3.8"
   },
   "dependencies": {
     "@chenglou/pretext": "^1.0.0",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "react-router-dom": "^7.18.5"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "overrides": {
-    "source-map-js": "1.2.2"
+    "semver": "7.8.6",
+    "source-map-js": "1.3.0"
   }
 }
