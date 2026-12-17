@@ -33,6 +33,17 @@ export default defineConfig(({ mode }) => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes("node_modules/react-dom")) return "react";
+            if (id.includes("node_modules/react-router")) return "react";
+            if (id.includes("node_modules/react")) return "react";
+          },
+        },
+      },
+    },
     preview: {
       headers: securityHeaders,
     },

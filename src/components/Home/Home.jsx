@@ -1,14 +1,20 @@
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useDisplay } from "../../lib/display.js";
 import Footer from "../Footer/Footer.jsx";
-import Gallery from "../Gallery/Gallery.jsx";
 import Landing from "../Landing/Landing.jsx";
 import PageMeta from "../PageMeta/PageMeta.jsx";
+import "../Gallery/Gallery.css";
 import "../../App.css";
+
+const Gallery = lazy(() => import("../Gallery/Gallery.jsx"));
 
 export default function Home() {
   const { display, workHash, showDisplay, openWork, closeWork } = useDisplay();
   const [filter, setFilter] = useState("");
+
+  useEffect(() => {
+    import("../Gallery/Gallery.jsx");
+  }, []);
 
   return (
     <div className="page">
@@ -20,13 +26,19 @@ export default function Home() {
         activeFilter={filter}
         onFilterChange={setFilter}
       />
-      <Gallery
-        display={display}
-        filter={filter}
-        workHash={workHash}
-        onOpenWork={openWork}
-        onCloseWork={closeWork}
-      />
+      <Suspense
+        fallback={
+          workHash ? <h2 className="works-status">working...</h2> : null
+        }
+      >
+        <Gallery
+          display={display}
+          filter={filter}
+          workHash={workHash}
+          onOpenWork={openWork}
+          onCloseWork={closeWork}
+        />
+      </Suspense>
       <Footer />
     </div>
   );

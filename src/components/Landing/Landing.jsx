@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import { DISPLAY_OPTIONS, FILTERS } from "../../lib/display.js";
 import { assetSrc } from "../../lib/safe.js";
 import DescriptionPulse from "../DescriptionPulse/DescriptionPulse.jsx";
@@ -13,9 +12,73 @@ const HERO_VIDEOS = [
   "/video/hero_close.mp4",
   "/video/hero_rain.mp4",
 ];
+const HERO_POSTERS = {
+  "/video/hero_chair.mp4": "/images/hero/hero_chair.webp",
+  "/video/hero_close.mp4": "/images/hero/hero_close.webp",
+  "/video/hero_rain.mp4": "/images/hero/hero_rain.webp",
+  "/video/malikeli_hero_small.mp4": "/images/hero/malikeli_hero_small.webp",
+};
 const setSlowPlay = (event) => {
   event.currentTarget.playbackRate = SLOW_RATE;
 };
+
+function HeroVideo({ src, poster, eager = false, className = "" }) {
+  const media = assetSrc(src);
+  const still = assetSrc(poster);
+  const boxRef = useRef(null);
+  const [inView, setInView] = useState(eager);
+  const [play, setPlay] = useState(false);
+
+  useEffect(() => {
+    if (inView || !boxRef.current) return undefined;
+    const node = boxRef.current;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setInView(true);
+        io.disconnect();
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [inView]);
+
+  useEffect(() => {
+    if (!inView) return undefined;
+    const id = window.setTimeout(() => setPlay(true), eager ? 250 : 0);
+    return () => window.clearTimeout(id);
+  }, [inView, eager]);
+
+  return (
+    <div ref={boxRef} className={`hero-media ${className}`.trim()}>
+      {still ? (
+        <img
+          className="hero-video"
+          src={still}
+          alt=""
+          width="720"
+          height="1080"
+          decoding="async"
+          fetchPriority={eager ? "high" : "low"}
+        />
+      ) : null}
+      {play && media ? (
+        <video
+          className="hero-video"
+          src={media}
+          poster={still || undefined}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onPlay={setSlowPlay}
+        />
+      ) : null}
+    </div>
+  );
+}
 
 function FilterButton({ active, children, onClick, tone }) {
   return (
@@ -46,18 +109,11 @@ export default function Landing({
   return (
     <header className="hero">
       <div className="hero-top">
-        <div className="hero-media">
-          <video
-            className="hero-video"
-            src={assetSrc(heroSrc)}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            onPlay={setSlowPlay}
-          />
-        </div>
+        <HeroVideo
+          src={heroSrc}
+          poster={HERO_POSTERS[heroSrc]}
+          eager
+        />
         <HeroName />
         <aside className="hero-aside">
           <nav className="hero-nav" aria-label="Page">
@@ -96,17 +152,11 @@ export default function Landing({
         <DescriptionPulse />
       </div>
       <div className="hero-bottom">
-        <div className="hero-media hero-media-land">
-          <video
-            className="hero-video"
-            src={assetSrc("/video/malikeli_hero_small.mp4")}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-          />
-        </div>
+        <HeroVideo
+          className="hero-media-land"
+          src="/video/malikeli_hero_small.mp4"
+          poster={HERO_POSTERS["/video/malikeli_hero_small.mp4"]}
+        />
         <p className="hero-mark hero-works-mark" id={display}>
           <span className="work-dot" aria-hidden="true" />
           {display}
